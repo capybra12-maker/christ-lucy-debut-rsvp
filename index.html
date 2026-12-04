@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christ Lucy Madayag De Guzman — Eighteenth Debut RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Smooth Cinderella Snowflakes & Fairy Stardust Canvas -->
+  <canvas id="cinderella-snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Atmosphere Glow & Stardust Swirl -->
+  <div class="royal-backdrop" aria-hidden="true">
+    <div class="glow-orb glow-top"></div>
+    <div class="glow-orb glow-center"></div>
+    <div class="glow-orb glow-slipper"></div>
+    <svg class="stardust-swirl" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="swirlGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a8e6ff" stop-opacity="0.32" />
+          <stop offset="45%" stop-color="#4fb3ff" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#041538" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ribbonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7ce4ff" stop-opacity="0" />
+          <stop offset="35%" stop-color="#b5ecff" stop-opacity="0.35" />
+          <stop offset="70%" stop-color="#e3f7ff" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#7ce4ff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="760" cy="480" rx="460" ry="320" fill="url(#swirlGlow)" />
+      <path
+        d="M210 790 C 370 845, 760 760, 825 600 C 885 450, 670 385, 745 250 C 815 125, 1015 180, 995 60"
+        stroke="url(#ribbonGrad)"
+        stroke-width="2.2"
+        stroke-dasharray="2 10"
+        stroke-linecap="round"
+      />
+      <path
+        d="M240 760 C 420 815, 730 725, 800 570 C 865 420, 710 345, 780 225 C 835 130, 975 155, 965 75"
+        stroke="url(#ribbonGrad)"
+        stroke-width="1.2"
+        stroke-dasharray="1 7"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <!-- Top Utility Controls -->
+  <nav class="top-bar" aria-label="Quick controls">
+    <div class="capacity-pill" id="hero-capacity-pill" title="Confirmed seats out of total reserved venue capacity">
+      <span class="spark-dot"></span>
+      <span id="capacity-summary-text">Loading seat availability…</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="snow-toggle-btn" aria-pressed="true" title="Toggle snowflake intensity">
+        <span class="btn-icon">❄</span>
+        <span id="snow-toggle-label">Snow: On</span>
+      </button>
+      <button type="button" class="pill-btn pill-btn-gold" id="open-host-btn">
+        <span class="btn-icon">♛</span>
+        <span>Host Portal</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Invitation & RSVP Flow -->
+  <main class="page-shell">
+    <!-- Hero Section -->
+    <header class="hero-card">
+      <p class="eyebrow">LET'S CELEBRATE A FAIRYTALE EIGHTEENTH DEBUT</p>
+
+      <div class="script-title-wrap">
+        <span class="script-subtitle">Eighteenth Birthday of</span>
+        <h1 class="celebrant-name">Christ Lucy Madayag De Guzman</h1>
+      </div>
+
+      <!-- Event Details Plaque -->
+      <div class="event-details-grid" role="region" aria-label="Event Details">
+        <div class="detail-item">
+          <span class="detail-label">Date</span>
+          <strong class="detail-value">January 8, 2027</strong>
+          <span class="detail-sub">Friday · 8-Jan-27</span>
+        </div>
+        <div class="detail-divider" aria-hidden="true">✦</div>
+        <div class="detail-item">
+          <span class="detail-label">Time</span>
+          <strong class="detail-value">4:30 PM</strong>
+          <span class="detail-sub">Doors open at 4:00 PM</span>
+        </div>
+        <div class="detail-divider" aria-hidden="true">✦</div>
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <strong class="detail-value">The Bella Plaza</strong>
+          <span class="detail-sub">Royal Ballroom Celebration</span>
+        </div>
+      </div>
+
+      <!-- Countdown Strip -->
+      <div class="countdown-strip" id="countdown-strip" aria-label="Countdown to Debut">
+        <div class="cd-box"><span id="cd-days">--</span><small>Days</small></div>
+        <div class="cd-box"><span id="cd-hours">--</span><small>Hours</small></div>
+        <div class="cd-box"><span id="cd-mins">--</span><small>Mins</small></div>
+        <div class="cd-box"><span id="cd-secs">--</span><small>Secs</small></div>
+      </div>
+
+      <!-- Cinderella Glass Slipper Centerpiece SVG -->
+      <div class="slipper-stage" aria-hidden="true">
+        <svg class="glass-slipper-svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="slipperBody" x1="40" y1="180" x2="290" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8de6ff" stop-opacity="0.72" />
+              <stop offset="35%" stop-color="#d8f6ff" stop-opacity="0.92" />
+              <stop offset="70%" stop-color="#58b9ff" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="#e8fbff" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="slipperSole" x1="45" y1="195" x2="275" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#79d6ff" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#b8ecff" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="heelCrystal" x1="230" y1="120" x2="255" y2="195" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e5faff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#4ab4ff" stop-opacity="0.68" />
+            </linearGradient>
+            <filter id="crystalGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="7" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Radiant floor shimmer -->
+          <ellipse cx="165" cy="193" rx="125" ry="12" fill="#7be0ff" fill-opacity="0.16" />
+
+          <!-- Crystal Heel -->
+          <path
+            d="M236 116 L254 114 L249 189 C249 192 246 194 242 194 L235 194 C232 194 231 191 232 188 L236 116 Z"
+            fill="url(#heelCrystal)"
+            stroke="#dcf7ff"
+            stroke-width="1.3"
+            filter="url(#crystalGlow)"
+          />
+          <path d="M241 118 L239 190" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" />
+
+          <!-- Glass Slipper Silhouette -->
+          <path
+            d="M44 176 C 42 167, 54 156, 75 150 C 97 144, 120 148, 146 135 C 180 118, 210 72, 232 45 C 242 33, 256 35, 260 47 C 266 64, 264 95, 255 117 C 244 142, 224 150, 198 156 C 170 163, 149 182, 118 189 C 87 195, 47 191, 44 176 Z"
+            fill="url(#slipperBody)"
+            fill-opacity="0.48"
+            stroke="#e4f9ff"
+            stroke-width="1.8"
+            filter="url(#crystalGlow)"
+          />
+
+          <!-- Inner Opening Rim -->
+          <path
+            d="M110 151 C 145 144, 188 106, 230 56 C 239 46, 249 52, 246 66 C 241 90, 224 118, 193 135 C 165 151, 136 158, 110 151 Z"
+            fill="#09285b"
+            fill-opacity="0.38"
+            stroke="#c5f1ff"
+            stroke-opacity="0.75"
+            stroke-width="1.1"
+          />
+
+          <!-- Crystal Facet Lines & Highlights -->
+          <path d="M58 175 C 94 185, 134 178, 174 152 C 204 133, 231 110, 251 75" stroke="url(#slipperSole)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M72 156 L104 166 L138 148" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
+          <path d="M168 135 L198 136 L228 105" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />
+          <path d="M62 168 C 72 159, 92 156, 108 159" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" />
+
+          <!-- Diamond Sparkles -->
+          <g fill="#ffffff">
+            <path d="M78 148 L80 156 L88 158 L80 160 L78 168 L76 160 L68 158 L76 156 Z" opacity="0.95" />
+            <path d="M248 36 L250 43 L257 45 L250 47 L248 54 L246 47 L239 45 L246 43 Z" opacity="0.9" />
+            <path d="M292 85 L293.5 90 L299 91.5 L293.5 93 L292 98 L290.5 93 L285 91.5 L290.5 90 Z" opacity="0.8" />
+            <path d="M36 135 L37 139 L41 140 L37 141 L36 145 L35 141 L31 140 L35 139 Z" opacity="0.75" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#rsvp-section" class="btn-royal-primary">Confirm Your Royal Seat</a>
+        <button type="button" class="btn-royal-ghost" id="download-ics-hero-btn">Save the Date (.ics)</button>
+      </div>
+    </header>
+
+    <!-- Strict Seat-Limited RSVP Section -->
+    <section class="rsvp-panel" id="rsvp-section" aria-labelledby="rsvp-heading">
+      <div class="section-header">
+        <p class="section-kicker">STRICTLY BY INVITATION · RESERVED SEATING</p>
+        <h2 id="rsvp-heading" class="section-title">Reserve Your Seats</h2>
+        <p class="section-desc">
+          To honor venue seating capacity at <strong>The Bella Plaza</strong>, each invitation carries a fixed seat limit.
+          Search your name below to view your allocated seats and confirm your attendance.
+        </p>
+      </div>
+
+      <!-- Step 1: Search Invitation -->
+      <div class="search-stage" id="search-stage">
+        <label for="guest-search-input" class="field-label">Find Your Name on the Guest List</label>
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="guest-search-input"
+            class="royal-input"
+            placeholder="Type your first or last name (e.g., Madayag, Arcena, Talavera)…"
+            autocomplete="off"
+          />
+          <button type="button" class="clear-search-btn" id="clear-search-btn" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="search-hints">
+          <span>170 total seats reserved (160 Invited Guest Seats + 10 Family Seats)</span>
+          <span class="hint-sep">•</span>
+          <span>Only guests listed on the invitation may RSVP</span>
+        </div>
+
+        <ul class="search-results" id="search-results" role="listbox" aria-label="Matching invitations"></ul>
+      </div>
+
+      <!-- Step 2: Seat-Limited RSVP Form -->
+      <div class="rsvp-form-card" id="rsvp-form-card" hidden>
+        <div class="selected-guest-header">
+          <div>
+            <span class="group-badge" id="selected-group-badge">GUEST</span>
+            <h3 class="selected-guest-name" id="selected-guest-name">Guest Name</h3>
+            <p class="selected-guest-meta" id="selected-guest-meta">Seat #1</p>
+          </div>
+          <div class="seat-limit-badge" id="seat-limit-badge">
+            <span class="limit-num" id="limit-num">1</span>
+            <span class="limit-label" id="limit-label">Max Seat</span>
+          </div>
+        </div>
+
+        <div class="seat-policy-banner" id="seat-policy-banner">
+          <span aria-hidden="true">✦</span>
+          <span id="seat-policy-text">Your invitation strictly accommodates up to 1 seat.</span>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <!-- Attendance Choice -->
+          <div class="form-group">
+            <span class="field-label">Will you grace the celebration?</span>
+            <div class="choice-grid">
+              <label class="choice-card">
+                <input type="radio" name="rsvpStatus" value="Confirmed" required />
+                <span class="choice-body">
+                  <strong>Joyfully Accepts</strong>
+                  <small>We will celebrate with Christ Lucy</small>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="rsvpStatus" value="Declined" required />
+                <span class="choice-body">
+                  <strong>Regretfully Declines</strong>
+                  <small>Unable to attend, sending warm wishes</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Seat Count & Companion Names (shown when Confirmed) -->
+          <div id="attending-details" hidden>
+            <div class="form-group">
+              <label for="attending-seats-select" class="field-label">
+                Number of Attending Seats <span class="limit-inline" id="limit-inline"></span>
+              </label>
+              <div class="seat-stepper-row" id="seat-pills-container" role="radiogroup" aria-label="Select attending seats"></div>
+              <input type="hidden" id="attending-seats-value" value="1" />
+              <p class="field-help" id="seat-cap-note"></p>
+            </div>
+
+            <div class="form-group" id="companions-group" hidden>
+              <label class="field-label">Companion Names (for seating chart &amp; table cards)</label>
+              <div id="companions-inputs" class="companions-grid"></div>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div class="form-group">
+            <label for="rsvp-remarks" class="field-label">Special Note, Dietary Need, or Song Request (Optional)</label>
+            <textarea
+              id="rsvp-remarks"
+              class="royal-textarea"
+              rows="2"
+              maxlength="300"
+              placeholder="e.g., Vegetarian meal, birthday wish for Christ Lucy…"
+            ></textarea>
+          </div>
+
+          <p class="form-error" id="rsvp-form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="button" class="btn-royal-ghost" id="change-guest-btn">← Choose Different Name</button>
+            <button type="submit" class="btn-royal-primary" id="submit-rsvp-btn">Confirm Seat Reservation</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 3: Confirmation Keepsake Pass -->
+      <div class="keepsake-card" id="keepsake-card" hidden>
+        <div class="keepsake-crest" aria-hidden="true">❄ ✦ ❄</div>
+        <p class="keepsake-kicker" id="keepsake-kicker">ROYAL RESERVATION CONFIRMED</p>
+        <h3 class="keepsake-guest" id="keepsake-guest">Guest Name</h3>
+        <p class="keepsake-message" id="keepsake-message"></p>
+
+        <div class="keepsake-meta-grid">
+          <div>
+            <span>Status</span>
+            <strong id="keepsake-status">Confirmed</strong>
+          </div>
+          <div>
+            <span>Seats Reserved</span>
+            <strong id="keepsake-seats">1 / 1</strong>
+          </div>
+          <div>
+            <span>Date &amp; Time</span>
+            <strong>Jan 8, 2027 · 4:30 PM</strong>
+          </div>
+          <div>
+            <span>Venue</span>
+            <strong>The Bella Plaza</strong>
+          </div>
+        </div>
+
+        <div class="keepsake-companions" id="keepsake-companions" hidden>
+          <span>Attending Party</span>
+          <p id="keepsake-companions-list"></p>
+        </div>
+
+        <div class="keepsake-actions">
+          <button type="button" class="btn-royal-primary" id="keepsake-ics-btn">Add to Calendar (.ics)</button>
+          <button type="button" class="btn-royal-ghost" id="keepsake-edit-btn">Update My RSVP</button>
+          <button type="button" class="btn-royal-ghost" id="keepsake-another-btn">Look Up Another Guest</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Christ Lucy Madayag De Guzman · Eighteenth Debut · January 8, 2027 at The Bella Plaza</p>
+      <p class="footer-sub">
+        Strict seat limitation enforced per invitation ·
+        <button type="button" class="link-btn" id="footer-host-btn">Host Guest List &amp; Seat Manager</button>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Host Management Modal -->
+  <div class="modal-backdrop" id="host-modal" hidden role="dialog" aria-modal="true" aria-labelledby="host-modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">EVENT ORGANIZER CONTROL</p>
+          <h2 id="host-modal-title">Host Guest List &amp; Seat Limitations</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-host-btn" aria-label="Close Host Portal">✕</button>
+      </div>
+
+      <!-- Passcode Gate -->
+      <div class="host-auth-box" id="host-auth-box">
+        <p>Enter the host passcode to manage seat allocations, assign tables, or export the updated guest spreadsheet.</p>
+        <form id="host-auth-form" class="host-auth-form">
+          <input
+            type="password"
+            id="host-passcode-input"
+            class="royal-input"
+            placeholder="Host passcode (default: lucy2027)"
+            required
+          />
+          <button type="submit" class="btn-royal-primary">Unlock Portal</button>
+        </form>
+        <p class="form-error" id="host-auth-error" hidden></p>
+      </div>
+
+      <!-- Unlocked Dashboard -->
+      <div class="host-dashboard" id="host-dashboard" hidden>
+        <div class="stats-grid" id="host-stats-grid">
+          <div class="stat-tile">
+            <span>Total Capacity</span>
+            <strong id="stat-capacity">170</strong>
+            <small>160 Guest + 10 Family</small>
+          </div>
+          <div class="stat-tile stat-confirmed">
+            <span>Confirmed Seats</span>
+            <strong id="stat-confirmed">0</strong>
+            <small id="stat-confirmed-parties">0 parties</small>
+          </div>
+          <div class="stat-tile stat-pending">
+            <span>Awaiting RSVP</span>
+            <strong id="stat-pending">0</strong>
+            <small id="stat-pending-parties">0 parties</small>
+          </div>
+          <div class="stat-tile stat-declined">
+            <span>Declined / Released</span>
+            <strong id="stat-declined">0</strong>
+            <small id="stat-declined-parties">0 parties</small>
+          </div>
+        </div>
+
+        <div class="host-toolbar">
+          <input
+            type="search"
+            id="host-filter-search"
+            class="royal-input host-search"
+            placeholder="Filter guest list by name or table…"
+          />
+          <select id="host-filter-status" class="royal-select" aria-label="Filter by RSVP status">
+            <option value="ALL">All Statuses</option>
+            <option value="Confirmed">Going (Confirmed)</option>
+            <option value="Pending">Awaiting RSVP (Pending)</option>
+            <option value="Declined">Not Going (Declined)</option>
+            <option value="FAMILY">Family Only</option>
+          </select>
+          <button type="button" class="btn-royal-ghost" id="toggle-add-guest-btn">+ Add Guest</button>
+          <button type="button" class="btn-royal-primary" id="export-csv-btn">Export CSV</button>
+        </div>
+
+        <!-- Add Guest Inline Form -->
+        <form class="add-guest-bar" id="add-guest-form" hidden>
+          <input type="text" id="new-guest-name" class="royal-input" placeholder="Full Name or Family Party" required />
+          <input type="number" id="new-guest-seats" class="royal-input" min="1" max="30" value="1" title="Reserved seat limit" required />
+          <select id="new-guest-group" class="royal-select">
+            <option value="GUEST">Invited Guest</option>
+            <option value="FAMILY">Family</option>
+          </select>
+          <input type="text" id="new-guest-table" class="royal-input" placeholder="Table No." />
+          <button type="submit" class="btn-royal-primary">Save</button>
+        </form>
+
+        <div class="host-table-wrap">
+          <table class="host-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Guest / Party</th>
+                <th>Group</th>
+                <th>Seat Limit</th>
+                <th>Status</th>
+                <th>RSVP'd</th>
+                <th>Companions</th>
+                <th>Table</th>
+                <th>Sent</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="host-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="guests-data.js"></script>
+  <script src="snowflakes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
