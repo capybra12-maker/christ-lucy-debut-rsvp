@@ -15,8 +15,7 @@
     isoDateTime: '2027-01-08T16:30:00+08:00',
     venue: 'The Bella Plaza',
     totalGuestCapacity: 160,
-    totalFamilyCapacity: 10,
-    totalCapacity: 170
+    totalCapacity: 160
   };
 
   function entry(id, rowNo, guest, reservedSeats, group) {
@@ -37,18 +36,6 @@
   }
 
   const INITIAL_GUESTS = [
-    // Immediate Family (10 seats)
-    entry('fam-1', 1, 'Christ Lucy De Guzman', 1, 'FAMILY'),
-    entry('fam-2', 2, 'Arden De Guzman', 1, 'FAMILY'),
-    entry('fam-3', 3, 'Marlen De Guzman', 1, 'FAMILY'),
-    entry('fam-4', 4, 'Christ Lenard De Guzman', 1, 'FAMILY'),
-    entry('fam-5', 5, 'Christian Lumio', 1, 'FAMILY'),
-    entry('fam-6', 6, 'Arden Christ De Guzman', 1, 'FAMILY'),
-    entry('fam-7', 7, 'Jaco Balverde', 1, 'FAMILY'),
-    entry('fam-8', 8, 'Joan Syfu', 1, 'FAMILY'),
-    entry('fam-9', 9, 'Sevastiana Balverde', 1, 'FAMILY'),
-    entry('fam-10', 10, 'Jennifer Agligar', 1, 'FAMILY'),
-
     // Invited Guests (160 seats total, rows 1..160)
     entry('guest-1', 1, 'Arnel De Guzman and Family', 3, 'GUEST'),
     entry('guest-4', 4, 'Masao De Guzman', 2, 'GUEST'),
