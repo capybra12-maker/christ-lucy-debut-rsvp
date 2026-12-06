@@ -1,5 +1,5 @@
 (function () {
-  const LOCAL_STORAGE_KEY = 'christ_lucy_debut_rsvp_v1';
+  const LOCAL_STORAGE_KEY = 'christ_lucy_debut_rsvp_v2';
   const DEFAULT_PASSCODE = 'lucy2027';
 
   const state = {
@@ -122,7 +122,7 @@
       }
     }
 
-    const totalCapacity = state.event.totalCapacity || 170;
+    const totalCapacity = state.event.totalCapacity || 160;
     return {
       totalCapacity,
       totalReserved,
