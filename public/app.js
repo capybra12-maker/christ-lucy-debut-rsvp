@@ -360,7 +360,7 @@
       input.type = 'text';
       input.className = 'royal-input companion-name-input';
       input.maxLength = 80;
-      input.placeholder = `Companion ${i + 1} Full Name`;
+      input.placeholder = `Companion / +1 #${i + 1} Full Name`;
       input.value = currentValues[i] !== undefined ? currentValues[i] : (existingCompanions && existingCompanions[i]) || '';
       companionsInputs.appendChild(input);
     }
@@ -399,10 +399,9 @@
         : `Seat Limitation: "${guest.guest}" may reserve up to ${maxSeats} seats maximum.`;
 
     rsvpForm.reset();
-    if (guest.rsvpStatus === 'Confirmed' || guest.rsvpStatus === 'Declined') {
-      const radio = rsvpForm.querySelector(`input[name="rsvpStatus"][value="${guest.rsvpStatus}"]`);
-      if (radio) radio.checked = true;
-    }
+    const defaultStatus = guest.rsvpStatus === 'Declined' ? 'Declined' : 'Confirmed';
+    const radio = rsvpForm.querySelector(`input[name="rsvpStatus"][value="${defaultStatus}"]`);
+    if (radio) radio.checked = true;
 
     const initialAttending = guest.rsvpStatus === 'Confirmed' ? guest.attendingSeats || maxSeats : maxSeats;
     renderSeatSelector(maxSeats, initialAttending);
