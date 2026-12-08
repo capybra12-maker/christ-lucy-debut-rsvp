@@ -18,13 +18,14 @@
     totalCapacity: 156
   };
 
-  function entry(id, rowNo, guest, reservedSeats, group) {
+  function entry(id, rowNo, guest, reservedSeats, group, hideCompanions) {
     return {
       id,
       rowNo,
       guest,
       reservedSeats,
       group,
+      hideCompanions: Boolean(hideCompanions),
       invitationSent: false,
       rsvpStatus: 'Pending', // 'Pending' | 'Confirmed' | 'Declined'
       companions: [],
@@ -61,12 +62,12 @@
     entry('guest-74', 71, 'Charles Corpuz', 1, 'GUEST'),
     entry('guest-75', 72, 'Roseller Justo Romero', 1, 'GUEST'),
     entry('guest-76', 73, 'Jose Sanggalang', 2, 'GUEST'),
-    entry('guest-78', 75, 'Mr. And Mrs. Ton Dungca', 2, 'GUEST'),
+    entry('guest-78', 75, 'Mr. And Mrs. Ton Dungca', 2, 'GUEST', true),
     entry('guest-80', 77, 'Tope Galang', 2, 'GUEST'),
     entry('guest-82', 79, 'Irene Lingat', 2, 'GUEST'),
     entry('guest-84', 81, 'Joan Atienza', 2, 'GUEST'),
     entry('guest-86', 83, 'Robina Atienza', 2, 'GUEST'),
-    entry('guest-88', 85, 'Mr. and Mrs. David Poklay', 2, 'GUEST'),
+    entry('guest-88', 85, 'Mr. and Mrs. David Poklay', 2, 'GUEST', true),
     entry('guest-90', 87, 'Girlie Talavera', 2, 'GUEST'),
     entry('guest-92', 89, 'Roverlyn Lumio', 3, 'GUEST'),
     entry('guest-95', 92, 'Myk Tayag', 2, 'GUEST'),
@@ -79,9 +80,9 @@
     entry('guest-108', 105, 'Andrea Velasco', 2, 'GUEST'),
     entry('guest-110', 107, 'Alvin Mallari', 2, 'GUEST'),
     entry('guest-112', 109, 'Rommel Reamico', 2, 'GUEST'),
-    entry('guest-114', 111, 'Mr. And Mrs. Nicanor Bartolome', 2, 'GUEST'),
+    entry('guest-114', 111, 'Mr. And Mrs. Nicanor Bartolome', 2, 'GUEST', true),
     entry('guest-116', 113, 'Ronald Umipig', 2, 'GUEST'),
-    entry('guest-118', 115, 'Marckly Dare and Jhoan Altre', 2, 'GUEST'),
+    entry('guest-118', 115, 'Marckly Dare and Jhoan Altre', 2, 'GUEST', true),
     entry('guest-121', 117, 'Alvin Sy', 2, 'GUEST'),
     entry('guest-123', 119, 'Harvy King', 2, 'GUEST'),
     entry('guest-125', 121, 'Reynaldo Terrado', 2, 'GUEST'),
