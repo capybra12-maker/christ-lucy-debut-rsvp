@@ -1,5 +1,5 @@
 (function () {
-  const LOCAL_STORAGE_KEY = 'christ_lucy_debut_rsvp_v4';
+  const LOCAL_STORAGE_KEY = 'christ_lucy_debut_rsvp_v5';
   const DEFAULT_PASSCODE = 'lucy2027';
 
   const state = {
@@ -349,7 +349,7 @@
     const currentValues = Array.from(companionsInputs.querySelectorAll('input')).map((el) => el.value);
     companionsInputs.innerHTML = '';
 
-    if (needed === 0) {
+    if (needed === 0 || (state.selectedGuest && state.selectedGuest.hideCompanions)) {
       companionsGroup.hidden = true;
       return;
     }
