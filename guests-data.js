@@ -14,8 +14,8 @@
     timeDisplay: '4:30 PM',
     isoDateTime: '2027-01-08T16:30:00+08:00',
     venue: 'The Bella Plaza',
-    totalGuestCapacity: 157,
-    totalCapacity: 157
+    totalGuestCapacity: 156,
+    totalCapacity: 156
   };
 
   function entry(id, rowNo, guest, reservedSeats, group) {
@@ -36,7 +36,7 @@
   }
 
   const INITIAL_GUESTS = [
-    // Invited Guests (157 seats total, rows 1..157)
+    // Invited Guests (156 seats total, rows 1..156)
     entry('guest-1', 1, 'Arnel De Guzman and Family', 3, 'GUEST'),
     entry('guest-4', 4, 'Masao De Guzman', 2, 'GUEST'),
     entry('guest-6', 6, 'Arlene Cunanan and Family', 4, 'GUEST'),
@@ -81,40 +81,39 @@
     entry('guest-112', 109, 'Rommel Reamico', 2, 'GUEST'),
     entry('guest-114', 111, 'Mr. And Mrs. Nicanor Bartolome', 2, 'GUEST'),
     entry('guest-116', 113, 'Ronald Umipig', 2, 'GUEST'),
-    entry('guest-118', 115, 'Jhoan Altre', 2, 'GUEST'),
-    entry('guest-120', 117, 'Marckly Dare', 1, 'GUEST'),
-    entry('guest-121', 118, 'Alvin Sy', 2, 'GUEST'),
-    entry('guest-123', 120, 'Harvy King', 2, 'GUEST'),
-    entry('guest-125', 122, 'Reynaldo Terrado', 2, 'GUEST'),
-    entry('guest-127', 124, 'Soc Alingcumot', 1, 'GUEST'),
-    entry('guest-128', 125, 'Miriam Magno', 2, 'GUEST'),
-    entry('guest-130', 127, 'Flor Galang', 1, 'GUEST'),
-    entry('guest-131', 128, 'Maricel Macasiub', 1, 'GUEST'),
-    entry('guest-132', 129, 'Violeta Javier', 1, 'GUEST'),
-    entry('guest-133', 130, 'Anatalia Sy', 1, 'GUEST'),
-    entry('guest-134', 131, 'Teresita Dumlao', 1, 'GUEST'),
-    entry('guest-135', 132, 'Ana Cacal', 1, 'GUEST'),
-    entry('guest-136', 133, 'Narcisa Figuerres', 1, 'GUEST'),
-    entry('guest-137', 134, 'Amelia Cecilia Reyes', 1, 'GUEST'),
-    entry('guest-138', 135, 'Carlota Aquino', 1, 'GUEST'),
-    entry('guest-139', 136, 'Imelda Soriano', 1, 'GUEST'),
-    entry('guest-140', 137, 'Rayne Zoie Alzadon', 1, 'GUEST'),
-    entry('guest-141', 138, 'Karl Mathew Galang', 1, 'GUEST'),
-    entry('guest-142', 139, 'Mark Joseph Laxa', 1, 'GUEST'),
-    entry('guest-143', 140, 'Ben Benedict Buendia', 1, 'GUEST'),
-    entry('guest-144', 141, 'Joshua Datu', 1, 'GUEST'),
-    entry('guest-145', 142, 'Alex Carilyle Zamuco', 1, 'GUEST'),
-    entry('guest-146', 143, 'Kristine Iya Arcena', 3, 'GUEST'),
-    entry('guest-149', 146, 'Frenchess Jollah Aborde', 1, 'GUEST'),
-    entry('guest-150', 147, 'Antonia Valen Fulla', 1, 'GUEST'),
-    entry('guest-151', 148, 'Sofia Jane Torreja', 2, 'GUEST'),
-    entry('guest-153', 150, 'Jerus Ordiz', 1, 'GUEST'),
-    entry('guest-154', 151, 'Khrystan Miranda', 1, 'GUEST'),
-    entry('guest-155', 152, 'Karl Louis Dantes', 1, 'GUEST'),
-    entry('guest-156', 153, 'Rain Justine Estrella', 1, 'GUEST'),
-    entry('guest-157', 154, 'Michael Cedrick Valencia', 1, 'GUEST'),
-    entry('guest-158', 155, 'Christian Jayhe Angeles', 1, 'GUEST'),
-    entry('guest-159', 156, 'Elizabeth Joven', 2, 'GUEST')
+    entry('guest-118', 115, 'Marckly Dare and Jhoan Altre', 2, 'GUEST'),
+    entry('guest-121', 117, 'Alvin Sy', 2, 'GUEST'),
+    entry('guest-123', 119, 'Harvy King', 2, 'GUEST'),
+    entry('guest-125', 121, 'Reynaldo Terrado', 2, 'GUEST'),
+    entry('guest-127', 123, 'Soc Alingcumot', 1, 'GUEST'),
+    entry('guest-128', 124, 'Miriam Magno', 2, 'GUEST'),
+    entry('guest-130', 126, 'Flor Galang', 1, 'GUEST'),
+    entry('guest-131', 127, 'Maricel Macasiub', 1, 'GUEST'),
+    entry('guest-132', 128, 'Violeta Javier', 1, 'GUEST'),
+    entry('guest-133', 129, 'Anatalia Sy', 1, 'GUEST'),
+    entry('guest-134', 130, 'Teresita Dumlao', 1, 'GUEST'),
+    entry('guest-135', 131, 'Ana Cacal', 1, 'GUEST'),
+    entry('guest-136', 132, 'Narcisa Figuerres', 1, 'GUEST'),
+    entry('guest-137', 133, 'Amelia Cecilia Reyes', 1, 'GUEST'),
+    entry('guest-138', 134, 'Carlota Aquino', 1, 'GUEST'),
+    entry('guest-139', 135, 'Imelda Soriano', 1, 'GUEST'),
+    entry('guest-140', 136, 'Rayne Zoie Alzadon', 1, 'GUEST'),
+    entry('guest-141', 137, 'Karl Mathew Galang', 1, 'GUEST'),
+    entry('guest-142', 138, 'Mark Joseph Laxa', 1, 'GUEST'),
+    entry('guest-143', 139, 'Ben Benedict Buendia', 1, 'GUEST'),
+    entry('guest-144', 140, 'Joshua Datu', 1, 'GUEST'),
+    entry('guest-145', 141, 'Alex Carilyle Zamuco', 1, 'GUEST'),
+    entry('guest-146', 142, 'Kristine Iya Arcena', 3, 'GUEST'),
+    entry('guest-149', 145, 'Frenchess Jollah Aborde', 1, 'GUEST'),
+    entry('guest-150', 146, 'Antonia Valen Fulla', 1, 'GUEST'),
+    entry('guest-151', 147, 'Sofia Jane Torreja', 2, 'GUEST'),
+    entry('guest-153', 149, 'Jerus Ordiz', 1, 'GUEST'),
+    entry('guest-154', 150, 'Khrystan Miranda', 1, 'GUEST'),
+    entry('guest-155', 151, 'Karl Louis Dantes', 1, 'GUEST'),
+    entry('guest-156', 152, 'Rain Justine Estrella', 1, 'GUEST'),
+    entry('guest-157', 153, 'Michael Cedrick Valencia', 1, 'GUEST'),
+    entry('guest-158', 154, 'Christian Jayhe Angeles', 1, 'GUEST'),
+    entry('guest-159', 155, 'Elizabeth Joven', 2, 'GUEST')
   ];
 
   return { EVENT_INFO, INITIAL_GUESTS };
