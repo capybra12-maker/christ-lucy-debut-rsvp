@@ -369,13 +369,14 @@
 
       <!-- Passcode Gate -->
       <div class="host-auth-box" id="host-auth-box">
-        <p>Enter the host passcode to manage seat allocations, assign tables, or export the updated guest spreadsheet.</p>
+        <p>🔒 <strong>Host Access Only.</strong> Enter the host password to view RSVPs, manage seat limits, assign tables, or export the guest list.</p>
         <form id="host-auth-form" class="host-auth-form">
           <input
             type="password"
             id="host-passcode-input"
             class="royal-input"
-            placeholder="Enter host passcode"
+            placeholder="Enter host password"
+            autocomplete="current-password"
             required
           />
           <button type="submit" class="btn-royal-primary">Unlock Portal</button>
@@ -429,6 +430,7 @@
           <button type="button" class="btn-royal-ghost" id="refresh-host-btn">↻ Refresh</button>
           <button type="button" class="btn-royal-ghost" id="toggle-add-guest-btn">+ Add Guest</button>
           <button type="button" class="btn-royal-primary" id="export-csv-btn">Export CSV</button>
+          <button type="button" class="btn-royal-ghost" id="lock-host-btn">🔒 Lock</button>
         </div>
 
         <!-- Add Guest Inline Form -->

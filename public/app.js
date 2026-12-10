@@ -1,6 +1,6 @@
 (function () {
   const LOCAL_STORAGE_KEY = 'christ_lucy_debut_rsvp_v5';
-  const DEFAULT_PASSCODE = 'lucy2027';
+  const DEFAULT_PASSCODE_HASH = '7853b69103b4d93883778ca1e0deb656710e3e075e74d2950698e9a1e9775fe6';
 
   const state = {
     event: (window.DEBUT_DATA && window.DEBUT_DATA.EVENT_INFO) || {},
@@ -86,9 +86,18 @@
   const newGuestGroup = document.getElementById('new-guest-group');
   const newGuestTable = document.getElementById('new-guest-table');
   const exportCsvBtn = document.getElementById('export-csv-btn');
+  const lockHostBtn = document.getElementById('lock-host-btn');
   const hostTableBody = document.getElementById('host-table-body');
   const hostSyncBanner = document.getElementById('host-sync-banner');
   const hostSyncText = document.getElementById('host-sync-text');
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(String(text || ''));
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
 
   function getSupabaseConfig() {
     const cfg = window.SUPABASE_CONFIG || {};
@@ -669,28 +678,36 @@
   });
 
   // ---------------- Host Portal ----------------
+  function lockHostPortal() {
+    state.hostPasscode = '';
+    hostPasscodeInput.value = '';
+    hostTableBody.innerHTML = '';
+    hostDashboard.hidden = true;
+    hostAuthBox.hidden = false;
+    hostAuthError.hidden = true;
+  }
+
   async function openHostModal() {
+    lockHostPortal();
     hostModal.hidden = false;
+    hostPasscodeInput.focus();
     await fetchState();
-    if (state.hostPasscode) {
-      hostAuthBox.hidden = true;
-      hostDashboard.hidden = false;
-      renderHostDashboard();
-    } else {
-      hostAuthBox.hidden = false;
-      hostDashboard.hidden = true;
-      hostAuthError.hidden = true;
-      hostPasscodeInput.focus();
-    }
   }
 
   function closeHostModal() {
+    lockHostPortal();
     hostModal.hidden = true;
   }
 
   openHostBtn.addEventListener('click', openHostModal);
   footerHostBtn.addEventListener('click', openHostModal);
   closeHostBtn.addEventListener('click', closeHostModal);
+  if (lockHostBtn) {
+    lockHostBtn.addEventListener('click', () => {
+      lockHostPortal();
+      hostPasscodeInput.focus();
+    });
+  }
   hostModal.addEventListener('click', (e) => {
     if (e.target === hostModal) closeHostModal();
   });
@@ -709,13 +726,16 @@
         });
         if (!res.ok) {
           const data = await res.json();
-          throw new Error(data.error || 'Invalid passcode');
+          throw new Error(data.error || 'Invalid password');
         }
       } else if (state.backendMode === 'supabase') {
         const ok = await supabaseRpc('verify_debut_host', { p_passcode: passcode });
-        if (!ok) throw new Error('Invalid host passcode.');
-      } else if (passcode !== DEFAULT_PASSCODE) {
-        throw new Error('Invalid host passcode.');
+        if (!ok) throw new Error('Invalid host password.');
+      } else {
+        const enteredHash = await sha256Hex(passcode);
+        if (enteredHash !== DEFAULT_PASSCODE_HASH) {
+          throw new Error('Invalid host password.');
+        }
       }
 
       state.hostPasscode = passcode;
