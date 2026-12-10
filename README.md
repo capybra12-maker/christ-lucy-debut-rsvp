@@ -19,3 +19,9 @@ Cinderella-themed RSVP web application with strict per-invitation seat limitatio
 npm start
 ```
 Then open `http://localhost:3000`.
+
+## Connect Supabase (Live Multi-Device Sync on GitHub Pages)
+To make guest RSVPs from any phone appear live in the Host Portal on your device:
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste the contents of `setup/supabase-setup.sql`, and click **Run**.
+3. Go to **Project Settings → API**, copy your **Project URL** and **anon/publishable key**, paste them into `public/supabase-config.js`, and push to GitHub (`main` and `gh-pages`).

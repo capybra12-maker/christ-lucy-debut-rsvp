@@ -385,6 +385,11 @@
 
       <!-- Unlocked Dashboard -->
       <div class="host-dashboard" id="host-dashboard" hidden>
+        <div class="seat-policy-banner" id="host-sync-banner" style="margin-top: 0; margin-bottom: 16px;">
+          <span aria-hidden="true">✦</span>
+          <span id="host-sync-text">Checking database connection…</span>
+        </div>
+
         <div class="stats-grid" id="host-stats-grid">
           <div class="stat-tile">
             <span>Total Capacity</span>
@@ -421,6 +426,7 @@
             <option value="Pending">Awaiting RSVP (Pending)</option>
             <option value="Declined">Not Going (Declined)</option>
           </select>
+          <button type="button" class="btn-royal-ghost" id="refresh-host-btn">↻ Refresh</button>
           <button type="button" class="btn-royal-ghost" id="toggle-add-guest-btn">+ Add Guest</button>
           <button type="button" class="btn-royal-primary" id="export-csv-btn">Export CSV</button>
         </div>
@@ -462,6 +468,7 @@
   </div>
 
   <script src="guests-data.js"></script>
+  <script src="supabase-config.js"></script>
   <script src="snowflakes.js"></script>
   <script src="app.js"></script>
 </body>
