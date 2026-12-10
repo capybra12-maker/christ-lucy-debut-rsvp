@@ -7,7 +7,7 @@
     guests: [],
     summary: null,
     selectedGuest: null,
-    useLocalFallback: false,
+    backendMode: 'local', // 'server' | 'supabase' | 'local'
     hostPasscode: ''
   };
 
@@ -78,6 +78,7 @@
 
   const hostFilterSearch = document.getElementById('host-filter-search');
   const hostFilterStatus = document.getElementById('host-filter-status');
+  const refreshHostBtn = document.getElementById('refresh-host-btn');
   const toggleAddGuestBtn = document.getElementById('toggle-add-guest-btn');
   const addGuestForm = document.getElementById('add-guest-form');
   const newGuestName = document.getElementById('new-guest-name');
@@ -86,6 +87,83 @@
   const newGuestTable = document.getElementById('new-guest-table');
   const exportCsvBtn = document.getElementById('export-csv-btn');
   const hostTableBody = document.getElementById('host-table-body');
+  const hostSyncBanner = document.getElementById('host-sync-banner');
+  const hostSyncText = document.getElementById('host-sync-text');
+
+  function getSupabaseConfig() {
+    const cfg = window.SUPABASE_CONFIG || {};
+    const url = String(cfg.url || '').trim().replace(/\/+$/, '');
+    const anonKey = String(cfg.anonKey || '').trim();
+    return url && anonKey ? { url, anonKey } : null;
+  }
+
+  function supabaseHeaders(anonKey) {
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: anonKey
+    };
+    if (anonKey.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${anonKey}`;
+    }
+    return headers;
+  }
+
+  function mapSupabaseRow(row) {
+    return {
+      id: row.id,
+      rowNo: row.row_no,
+      guest: row.guest,
+      reservedSeats: Number(row.reserved_seats) || 1,
+      group: row.group_name || 'GUEST',
+      hideCompanions: Boolean(row.hide_companions),
+      invitationSent: Boolean(row.invitation_sent),
+      rsvpStatus: row.rsvp_status || 'Pending',
+      companions: Array.isArray(row.companions) ? row.companions : [],
+      attendingSeats: Number(row.attending_seats) || 0,
+      tableNo: row.table_no || '',
+      remarks: row.remarks || '',
+      updatedAt: row.updated_at || null
+    };
+  }
+
+  async function supabaseRpc(fnName, args) {
+    const cfg = getSupabaseConfig();
+    if (!cfg) throw new Error('Supabase is not configured.');
+    const res = await fetch(`${cfg.url}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: supabaseHeaders(cfg.anonKey),
+      body: JSON.stringify(args || {})
+    });
+    const text = await res.text();
+    let data = null;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = null;
+    }
+    if (!res.ok) {
+      throw new Error((data && (data.message || data.error || data.hint)) || 'Supabase request failed.');
+    }
+    return data;
+  }
+
+  function updateSyncBanner() {
+    if (!hostSyncText || !hostSyncBanner) return;
+    if (state.backendMode === 'supabase') {
+      hostSyncText.textContent = 'Live Cloud Sync Active (Supabase) — RSVPs from all guests appear here automatically.';
+      hostSyncBanner.style.borderColor = 'rgba(112, 240, 189, 0.45)';
+      hostSyncBanner.style.color = '#b8ffe3';
+    } else if (state.backendMode === 'server') {
+      hostSyncText.textContent = 'Connected to Local Server Database (data/rsvps.json).';
+      hostSyncBanner.style.borderColor = 'rgba(112, 240, 189, 0.45)';
+      hostSyncBanner.style.color = '#b8ffe3';
+    } else {
+      hostSyncText.textContent =
+        'Browser-Only Preview Mode: Add your Supabase URL & anon key in public/supabase-config.js (after running setup/supabase-setup.sql) so guest RSVPs sync across all devices.';
+      hostSyncBanner.style.borderColor = 'rgba(255, 215, 128, 0.45)';
+      hostSyncBanner.style.color = '#ffe8b2';
+    }
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -158,21 +236,57 @@
   }
 
   async function fetchState() {
+    let loaded = false;
+
+    // 1. Try local Node server (/api/state)
     try {
       const res = await fetch('/api/state', { cache: 'no-store' });
       const contentType = res.headers.get('content-type') || '';
-      if (!res.ok || !contentType.includes('application/json')) throw new Error('API unavailable');
-      const data = await res.json();
-      state.event = data.event || state.event;
-      state.guests = data.guests || [];
-      state.summary = data.summary || computeSummaryLocal(state.guests);
-      state.useLocalFallback = false;
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json();
+        state.event = data.event || state.event;
+        state.guests = data.guests || [];
+        state.summary = data.summary || computeSummaryLocal(state.guests);
+        state.backendMode = 'server';
+        loaded = true;
+      }
     } catch {
-      state.useLocalFallback = true;
+      // Static hosting (GitHub Pages)
+    }
+
+    // 2. Try Supabase live database if configured
+    if (!loaded) {
+      const cfg = getSupabaseConfig();
+      if (cfg) {
+        try {
+          const res = await fetch(`${cfg.url}/rest/v1/debut_guests?select=*&order=row_no.asc`, {
+            headers: supabaseHeaders(cfg.anonKey),
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              state.guests = rows.map(mapSupabaseRow);
+              state.summary = computeSummaryLocal(state.guests);
+              state.backendMode = 'supabase';
+              loaded = true;
+            }
+          }
+        } catch (err) {
+          console.warn('Supabase fetch failed, falling back to local storage:', err);
+        }
+      }
+    }
+
+    // 3. Local browser storage fallback
+    if (!loaded) {
+      state.backendMode = 'local';
       state.guests = loadLocalStore();
       state.summary = computeSummaryLocal(state.guests);
     }
+
     renderSummary();
+    updateSyncBanner();
     renderSearchResults();
     if (!hostDashboard.hidden) {
       renderHostDashboard();
@@ -500,7 +614,7 @@
 
     try {
       let updatedGuest;
-      if (!state.useLocalFallback) {
+      if (state.backendMode === 'server') {
         const res = await fetch('/api/rsvp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -518,6 +632,18 @@
         state.summary = data.summary;
         const idx = state.guests.findIndex((g) => g.id === updatedGuest.id);
         if (idx !== -1) state.guests[idx] = updatedGuest;
+      } else if (state.backendMode === 'supabase') {
+        const row = await supabaseRpc('submit_debut_rsvp', {
+          p_id: state.selectedGuest.id,
+          p_status: rsvpStatus,
+          p_attending_seats: attendingSeats,
+          p_companions: companions,
+          p_remarks: remarks
+        });
+        updatedGuest = mapSupabaseRow(row);
+        const idx = state.guests.findIndex((g) => g.id === updatedGuest.id);
+        if (idx !== -1) state.guests[idx] = updatedGuest;
+        state.summary = computeSummaryLocal(state.guests);
       } else {
         const idx = state.guests.findIndex((g) => g.id === state.selectedGuest.id);
         updatedGuest = state.guests[idx];
@@ -543,8 +669,9 @@
   });
 
   // ---------------- Host Portal ----------------
-  function openHostModal() {
+  async function openHostModal() {
     hostModal.hidden = false;
+    await fetchState();
     if (state.hostPasscode) {
       hostAuthBox.hidden = true;
       hostDashboard.hidden = false;
@@ -574,7 +701,7 @@
     const passcode = hostPasscodeInput.value.trim();
 
     try {
-      if (!state.useLocalFallback) {
+      if (state.backendMode === 'server') {
         const res = await fetch('/api/admin/auth', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -584,6 +711,9 @@
           const data = await res.json();
           throw new Error(data.error || 'Invalid passcode');
         }
+      } else if (state.backendMode === 'supabase') {
+        const ok = await supabaseRpc('verify_debut_host', { p_passcode: passcode });
+        if (!ok) throw new Error('Invalid host passcode.');
       } else if (passcode !== DEFAULT_PASSCODE) {
         throw new Error('Invalid host passcode.');
       }
@@ -591,6 +721,7 @@
       state.hostPasscode = passcode;
       hostAuthBox.hidden = true;
       hostDashboard.hidden = false;
+      await fetchState();
       renderHostDashboard();
     } catch (err) {
       hostAuthError.textContent = err.message;
@@ -599,7 +730,7 @@
   });
 
   async function adminSaveGuest(payload) {
-    if (!state.useLocalFallback) {
+    if (state.backendMode === 'server') {
       const res = await fetch('/api/admin/guest', {
         method: 'POST',
         headers: {
@@ -612,6 +743,27 @@
       if (!res.ok) throw new Error(data.error || 'Update failed');
       state.guests = data.guests;
       state.summary = data.summary;
+    } else if (state.backendMode === 'supabase') {
+      const row = await supabaseRpc('admin_upsert_debut_guest', {
+        p_passcode: state.hostPasscode,
+        p_id: payload.id || null,
+        p_guest: payload.guest !== undefined ? payload.guest : null,
+        p_reserved_seats: payload.reservedSeats !== undefined ? Number(payload.reservedSeats) : null,
+        p_group_name: payload.group !== undefined ? payload.group : null,
+        p_invitation_sent: payload.invitationSent !== undefined ? Boolean(payload.invitationSent) : null,
+        p_rsvp_status: payload.rsvpStatus !== undefined ? payload.rsvpStatus : null,
+        p_attending_seats: payload.attendingSeats !== undefined ? Number(payload.attendingSeats) : null,
+        p_table_no: payload.tableNo !== undefined ? payload.tableNo : null,
+        p_remarks: payload.remarks !== undefined ? payload.remarks : null
+      });
+      const mapped = mapSupabaseRow(row);
+      const idx = state.guests.findIndex((item) => item.id === mapped.id);
+      if (idx !== -1) {
+        state.guests[idx] = mapped;
+      } else {
+        state.guests.push(mapped);
+      }
+      state.summary = computeSummaryLocal(state.guests);
     } else {
       if (payload.id) {
         const g = state.guests.find((item) => item.id === payload.id);
@@ -641,7 +793,7 @@
   }
 
   async function adminDeleteGuest(id) {
-    if (!state.useLocalFallback) {
+    if (state.backendMode === 'server') {
       const res = await fetch(`/api/admin/guest/${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: { 'x-host-passcode': state.hostPasscode }
@@ -650,6 +802,13 @@
       if (!res.ok) throw new Error(data.error || 'Delete failed');
       state.guests = data.guests;
       state.summary = data.summary;
+    } else if (state.backendMode === 'supabase') {
+      await supabaseRpc('admin_delete_debut_guest', {
+        p_passcode: state.hostPasscode,
+        p_id: id
+      });
+      state.guests = state.guests.filter((g) => g.id !== id);
+      state.summary = computeSummaryLocal(state.guests);
     } else {
       state.guests = state.guests.filter((g) => g.id !== id);
       saveLocalStore();
@@ -748,6 +907,18 @@
 
   hostFilterSearch.addEventListener('input', renderHostDashboard);
   hostFilterStatus.addEventListener('change', renderHostDashboard);
+  if (refreshHostBtn) {
+    refreshHostBtn.addEventListener('click', async () => {
+      refreshHostBtn.disabled = true;
+      refreshHostBtn.textContent = 'Refreshing…';
+      try {
+        await fetchState();
+      } finally {
+        refreshHostBtn.disabled = false;
+        refreshHostBtn.textContent = '↻ Refresh';
+      }
+    });
+  }
   toggleAddGuestBtn.addEventListener('click', () => {
     addGuestForm.hidden = !addGuestForm.hidden;
   });
@@ -770,7 +941,7 @@
   });
 
   exportCsvBtn.addEventListener('click', () => {
-    if (!state.useLocalFallback) {
+    if (state.backendMode === 'server') {
       window.location.href = '/api/admin/export-csv';
       return;
     }
